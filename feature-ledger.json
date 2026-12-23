@@ -1,0 +1,798 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Real loopback WebSocket service",
+    "contract": "Two local instances and two real sockets exchange a bounded text event and shut down cleanly.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.TWO-INSTANCE-DEMO",
+        "expected": "A message sent on instance one arrives on instance two and both process statuses are zero.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Handshake identity",
+    "contract": "Only a valid synthetic local token bound to the claimed active fixture can connect.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.HANDSHAKE-IDENTITY",
+        "expected": "A token belonging to another fixture cannot be used under a different identity.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Scoped room membership and role",
+    "contract": "Native authority restricts join by room and publication by role; the effect transaction revalidates membership/revision.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.SCOPE-AND-ROLE",
+        "expected": "Bob cannot join Lab or publish into General; no denied data or room membership is written.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Validated text and binary message shapes",
+    "contract": "Malformed, empty and oversized messages fail without event insertion.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.INVALID-FRAMES",
+        "expected": "Duplicate keys and bad text, ID and binary shapes are refused.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Binary and text broadcast with de-duplication",
+    "contract": "Standard wire binary/text events cross instances through an ordered durable fixture bus.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.BINARY-AND-DEDUP",
+        "expected": "The receiver gets literal binary bytes once; repeated ID succeeds only as idempotent replay; later text marker follows without a phantom duplicate.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Reconnect recovery and explicit leave",
+    "contract": "Restore current permitted durable memberships across an instance switch; never replay old messages.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.RESTORE-AND-LEAVE",
+        "expected": "Lab restores; a deliberately left General membership does not restore or allow publish.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Authority change at the execution boundary",
+    "contract": "Local revoke marks the shared identity inactive, drops its membership and removes existing access.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.REVOKED-SOCKET",
+        "expected": "Active connection closes, removed membership stays absent, and the old credential cannot reconnect.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Ping/pong and clean close",
+    "contract": "Use real WebSocket ping/pong and bounded graceful shutdown.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.PING-DISCONNECT-SHUTDOWN",
+        "expected": "Fixture ping receives pong, SIGTERM produces orderly 1001 close and server exit 0.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Transport and bus bounds",
+    "contract": "Limit frame size, queued frames, simultaneous connections and shared event count.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.FRAME-BOUND",
+        "expected": "An over-size WebSocket frame produces 1009 and no event.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "TARL runtime enforcement and HAP registration",
+    "contract": "Changed runtime permission cannot become an authorization; HAP shape documents reviewed host effects.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.RUNTIME-DENIAL",
+        "expected": "Output-denying TARL policy makes the actual guest decision unavailable; registration validates.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0011",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Durable event capacity",
+    "contract": "Do not drop or overwrite events to make new capacity.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.BUS-CAPACITY",
+        "expected": "A full trusted fixture rejects the next real socket publication and leaves its row count unchanged.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0012",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Bounded active/recoverable slots",
+    "contract": "Reserve active and pending session slots; disconnect makes the slot available again.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.CONNECTION-CAPACITY",
+        "expected": "A second socket is refused at the configured cap and succeeds after the first disconnects.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0013",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Redis distribution and external cache",
+    "contract": "Only a trusted single-host SQLite reference is verified. Redis, production cluster replication and integration with a separately shipped cache adapter are open.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.REDIS",
+        "expected": "Do not claim this capability before direct implementation and verification.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0014",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "External Auth Provider and JWT",
+    "contract": "Fixed local bearer fixture only. No external auth service, JWT issuance/validation, or external token refresh interoperability is claimed.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.EXTERNAL-AUTH",
+        "expected": "Do not claim this capability before direct implementation and verification.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0015",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "Production network and slow-reader staging",
+    "contract": "Only Linux loopback is tested. TLS, browser deployment, load/slow-reader saturation and non-Linux host verification remain open.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.PRODUCTION-TRANSPORT",
+        "expected": "Do not claim this capability before direct implementation and verification.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-WEBSOCKETSERVER-0016",
+    "repository": "IAmSoThirsty/thirsty-lang-websocket-server",
+    "owner": "Thirsty",
+    "title": "General extensible application handlers",
+    "contract": "The reference implements chat publication, rooms and binary transport, not a public plugin interface or a separate typing-notification service.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "108d50c620caedab55a43185e57f1c94ca0b356c",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/rooms.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.WS.HANDLER-EXTENSIONS",
+        "expected": "Do not claim this capability before direct implementation and verification.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

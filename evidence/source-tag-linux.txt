@@ -1,0 +1,45 @@
+Run profile: linux-reference-source-tag
+Host: Linux x86_64 / Python 3.12.16
+Candidate distribution: tl-ws-rooms 0.1.0
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source release revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+WebSocket dependency: websockets 16.0 wheel SHA-256 9b5aca38b67492ef518a8ab76851862488a478602229112c4b0d58d63a7a4d5c
+
+Integration checks:
+PASS PROD.WS.TWO-INSTANCE-DEMO
+PASS PROD.WS.HANDSHAKE-IDENTITY
+PASS PROD.WS.SCOPE-AND-ROLE
+PASS PROD.WS.INVALID-FRAMES
+PASS PROD.WS.BINARY-AND-DEDUP
+PASS PROD.WS.RESTORE-AND-LEAVE
+PASS PROD.WS.REVOKED-SOCKET
+PASS PROD.WS.PING-DISCONNECT-SHUTDOWN
+PASS PROD.WS.FRAME-BOUND
+PASS PROD.WS.RUNTIME-DENIAL
+PASS PROD.WS.BUS-CAPACITY
+PASS PROD.WS.CONNECTION-CAPACITY
+12/12 passed
+
+Selected frozen cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.TARL.DENY-VERDICT
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Verified file SHA-256:
+c9a59b1cbda73034599130d672187403bbf5a8fd7e166aebc4ec9886a42faf89  contracts/host-adapter.schema.json
+460a7bbb7cee460245beec826506152c957fa862dceb6e73612f636e696d9e74  contracts/rooms.md
+88a1dc3ed885a14aa8a011693820ac341a37e847aa241bfdb4065ba04822a9ed  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_ws/__init__.py
+bb1f1560ed4bf09df14a051feb03691b3196165958a3bd27795c5948876c335f  src/tl_ws/bus.py
+ad9a52b0b86d6ef8720709a70491c4128b47dbc626fc174f8b1174b195ad9fe3  src/tl_ws/cli.py
+a43fa931bb6a7550fb78d0e5b5f77ecc95f65dce66efec91c63596a317ed80ad  src/tl_ws/rooms.tarl
+60b593abe947d96a6ab0c723e1b216325a2ef7c417dcae3a81a1a5972cc06a74  src/tl_ws/rooms.thirsty
+9a7e8b9c56cda157caf3f2cb9be2c6d9d69e94251af88e3a68cc6e95b05ee3a0  src/tl_ws/service.py
+a97932edc7feb2c50c2a44c1e347b8ac5c37382481754b71f9b8a553370c58f3  src/tl_ws/wire.py
+f0f256120f3c554d23dbb02d1a0ffa34f6b9193749b17c167dbfda39b0d447e0  tests/verify.py
+
+Scope: real loopback WebSocket and SQLite using synthetic identities and in-process/local subprocess test nodes.
+No external provider, Redis, browser, TLS or remote target was tested.

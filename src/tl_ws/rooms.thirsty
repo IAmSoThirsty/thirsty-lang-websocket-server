@@ -1,0 +1,42 @@
+module room_policy: governed
+import "thirst::json" as json
+import "thirst::collections" as coll
+
+glass permitted(op) { return {"verdict":"ALLOW","reason":op} }
+glass refused(reason) { return {"verdict":"DENY","reason":reason} }
+
+glass permitted_room(actor,room_name) {
+    thirsty (room_name == "general") { return actor == "alice" or actor == "bob" }
+    thirsty (room_name == "lab") { return actor == "alice" or actor == "casey" }
+    return false
+}
+
+glass gate(req) {
+    thirsty (not req.authenticated) { return refused("authentication_required") }
+    drink actor = req.actor
+    thirsty (actor != "alice" and actor != "bob" and actor != "casey") { return refused("unknown_identity") }
+    thirsty (not req.active) { return refused("authority_revoked") }
+    drink op = req.operation
+    thirsty (op == "handshake") { return permitted(op) }
+    thirsty (not permitted_room(actor,req.room_name)) { return refused("room_scope_denied") }
+    thirsty (op == "join") { return permitted(op) }
+    thirsty (not req.member) { return refused("membership_required") }
+    thirsty (op == "restore" or op == "leave" or op == "deliver") { return permitted(op) }
+    thirsty (op != "publish") { return refused("unsupported_operation") }
+    thirsty (actor == "bob") { return refused("publish_role_required") }
+    thirsty (not req.valid_id) { return refused("invalid_message_id") }
+    thirsty (req.kind == "text") {
+        thirsty (coll.kind(req.message) != "string" or length(req.message) < 1 or length(req.message) > 280 or not req.printable) {
+            return refused("invalid_text")
+        }
+    } hydrated thirsty (req.kind == "binary") {
+        thirsty (coll.kind(req.size) != "int" or req.size < 1 or req.size > 512) {
+            return refused("invalid_binary")
+        }
+    } hydrated { return refused("invalid_message_kind") }
+    return permitted(op)
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(gate(json.parse(wire)))
